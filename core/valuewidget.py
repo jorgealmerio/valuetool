@@ -224,7 +224,7 @@ class ValueWidget(QWidget, Ui_Widget):
             try:
                 self.canvas.layersChanged.disconnect(self.invalidatePlot)
                 self.canvas.xyCoordinates.disconnect(self.printValue)
-            except:
+            except (TypeError, RuntimeError):
                 pass
 
         if gui:
